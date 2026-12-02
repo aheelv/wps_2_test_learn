@@ -206,7 +206,7 @@ def check(q, mat):
             purpose = True
         elif ext in ('png', 'jpg', 'jpeg') and re.search(r'素材图|图片|logo|图标|背景图|相册', Q):
             purpose = True
-        elif fn == '大纲.txt' and re.search(r'大纲', Q):
+        elif fn == '文字素材.txt' and re.search(r'大纲', Q):
             purpose = True
         elif fn == '评分表.xlsx' and re.search(r'评分表|自评表', Q):
             purpose = True
@@ -247,14 +247,14 @@ def check(q, mat):
 
     # R11 专用附件内容
     for fn, text in mat['texts'].items():
-        if '大纲.txt' in fn and src:
+        if '文字素材.txt' in fn and src:
             # 题干的「录入素材」被压成单行：去掉开头括号说明后按空白切出条目
             body = re.sub(r'^[（(][^）)]*[）)]\s*', '', src)
             items = [x.strip() for x in re.split(r'\s+', body) if len(x.strip()) >= 3]
             plain = re.sub(r'\s+', '', text)
             hit = sum(1 for x in items[:8] if re.sub(r'\s+', '', x) in plain)
             if items and hit < max(1, int(len(items[:8]) * 0.75)):
-                issues.append(dict(rule='R11', type='大纲.txt 内容与题干声明的大纲不一致',
+                issues.append(dict(rule='R11', type='文字素材.txt 内容与题干声明的大纲不一致',
                                    actual=text.replace('\n', ' / ')[:100]))
 
     # R12 题目要求的媒体/文件类型是否齐全

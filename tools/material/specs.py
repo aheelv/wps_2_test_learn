@@ -90,7 +90,7 @@ SPECS = {
     # ---------------- 第 7 次课 · 演示基础（8 题） ----------------
     # 起始文稿的具体页标题与正文见 content.DECKS / DECK_BLANK / DECK_IMG。
     # 例 7-8 需要「素材视频」，题目按第 7 张操作；移除与题目无关的「图表数据.xlsx」。
-    (7, 1): dict(short="从大纲生成幻灯片", kind="pptx", extra=["大纲.txt"]),
+    (7, 1): dict(short="从大纲生成幻灯片", kind="pptx", extra=["文字素材.txt"]),
     (7, 2): dict(short="视图与备注", kind="pptx"),
     (7, 3): dict(short="主题与背景", kind="pptx", extra=["图1-封面背景.png"]),
     (7, 4): dict(short="幻灯片母版", kind="pptx", extra=["图1-校徽logo.png"]),

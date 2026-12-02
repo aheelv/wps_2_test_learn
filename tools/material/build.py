@@ -486,7 +486,7 @@ def build_one(e, spec):
                 make_png(ep, extra.rsplit(".", 1)[0].replace("-", " · "))
             elif extra.endswith(".wav"):
                 make_wav(ep)
-            elif extra == "大纲.txt":
+            elif extra == "文字素材.txt":
                 make_outline(ep, e)
             elif extra.endswith(".xlsx"):
                 make_aux_xlsx(ep, extra.split(".")[0], e)
@@ -527,7 +527,7 @@ def extra_use(fn):
     if fn.endswith(".png"): return "图片源文件：供按题目要求插入并设置环绕/裁剪/背景"
     if fn.endswith(".wav"): return "音频源文件：供插入并测试跨页播放"
     if fn.endswith(".mp4"): return "视频源文件：供插入并设置自动播放 / 全屏播放"
-    if fn == "大纲.txt": return "大纲文本：供「从大纲生成幻灯片」导入"
+    if fn == "文字素材.txt": return "大纲文本：供「从大纲生成幻灯片」导入"
     if "图表数据" in fn: return "图表数据源：供编辑图表数据"
     if "评分表" in fn: return "自评评分表：限时模拟后逐项打分"
     return "配套素材"
