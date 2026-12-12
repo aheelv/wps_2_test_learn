@@ -294,3 +294,26 @@ table.small-tbl { font-size: 13.5px }
   background:#fff;cursor:zoom-in}
 .steps-shot figcaption{margin-top:6px;color:#6b7482;font-size:12.5px}
 @media(max-width:640px){.mat .cmp-dl{display:block;margin:8px 0 0;text-align:center}}
+
+/* ===== 实操训练：题号速跳与速查表 ===== */
+.qnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 24px;padding:12px 14px;
+      background:var(--soft,#f7f9fc);border:1px solid var(--line);border-radius:12px}
+.qnav b{font-size:12px;color:var(--muted);margin-right:2px;white-space:nowrap}
+.qnav a{display:inline-block;font-size:12.5px;font-weight:700;color:var(--ink-2);text-decoration:none;
+        border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 10px;line-height:1.4}
+.qnav a:hover,.qnav a:focus{border-color:var(--accent);color:var(--accent);background:#fff8f6;outline:none}
+.qfilter{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 12px}
+.qfilter input[type=search]{flex:1 1 320px;min-width:220px;font:inherit;font-size:14px;padding:10px 12px;
+        border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.qchips{display:flex;flex-wrap:wrap;gap:6px}
+.qchips button{font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;padding:8px 12px;border-radius:99px;
+        border:1px solid var(--line);background:#fff;color:var(--ink-2)}
+.qchips button.on,.qchips button:hover{border-color:var(--accent);color:#fff;background:var(--accent)}
+#qcount{font-size:12.5px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.qtable td{vertical-align:top}
+.qtable .qno{white-space:nowrap;font-weight:800;color:var(--accent)}
+.qtable .qtags{display:flex;flex-wrap:wrap;gap:4px}
+.qtable .qtags span{font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;
+        background:var(--line-2);color:var(--ink-2);border:1px solid var(--line)}
+@media print{.qnav,.qfilter{display:none!important}}
+

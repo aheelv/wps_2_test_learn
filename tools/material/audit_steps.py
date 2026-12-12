@@ -44,7 +44,12 @@ RULES = [
     ('MSO2', '新版/其他套件专属对象与开发功能',
      r'3D\s?模型|3D\s?效果|缩放定位|墨迹书写|屏幕录制|开发工具|ActiveX|控件工具箱|宏录制|加载宏|VBA|Power\s?Map|Power\s?View|Python\s?脚本'),
     ('MIXVER', '版本混用或不确定表述',
-     r'部分版本|较新版本|旧版可用|视版本而定|不同版本|个人版|新版才有|版本差异'),
+     r'部分版本|较新版本|旧版可用|视版本而定|不同版本|个人版|新版才有|版本差异|因版本而异|新版本|旧函数|新写法'),
+    # 全面核验补充：历史修订中已剔除、易在重建时回退的功能与旧命令名
+    ('SCOPE', '教育考试专用版未提供的功能（负向说明语境豁免）',
+     r'日程表|方案管理器|\b相册\b|删除背景|压缩图片|压缩媒体|演讲者视图|演示者视图|'
+     r'插入引文|插入书目|标记索引项|插入索引|输出为视频|\bIFS\s*\(|\bMAXIFS\s*\(|RANK\.AVG|'
+     r'「页面布局」|页面布局\s*→|\b变体\b'),
 ]
 
 
@@ -67,16 +72,24 @@ def load():
             req = strip_tags(m.group(1)) if m else ''
             m = re.search(r'<div class="score">(.*?)</div>', a, re.S)
             score = strip_tags(m.group(1)) if m else ''
-            out.append(dict(ci=ci, seq=k, no=no, page=fn, steps=steps, req=req, score=score))
+            tm = re.search(r'<h4>(.*?)</h4>', a, re.S)
+            title = strip_tags(tm.group(1)) if tm else ''
+            tags = [strip_tags(x) for x in re.findall(r'<span class="badge info">(.*?)</span>', a, re.S)]
+            warns = [strip_tags(x) for x in re.findall(r'<div class="callout warn">.*?<ul>(.*?)</ul>', a, re.S)
+                     for x in re.findall(r'<li>(.*?)</li>', x, re.S)]
+            tm = re.search(r'<div class="callout tip"><h4>(.*?)</h4><p[^>]*>(.*?)</p>', a, re.S)
+            tip = (strip_tags(tm.group(1)) + ' ' + strip_tags(tm.group(2))) if tm else ''
+            out.append(dict(ci=ci, seq=k, no=no, page=fn, steps=steps, req=req, score=score,
+                            title=title, tags=tags, warns=warns, tip=tip))
     return out
 
 
 # 说明性/否定语境白名单：命中词出现在这些短语中时属于「解释为何改用等价操作」，
 # 并非真的调用越界功能，不计为违规（与人工逐题核验口径一致）。
 EXEMPT = [
-    r'不提供[^。]{0,30}(检查兼容性|嵌入字体|删除背景|相册|压缩图片|裁剪音频|淡化)',
-    r'没有[^。]{0,24}(日程表|方案管理器|方案摘要|智能图形编辑器)',
-    r'不用[^。]{0,20}(变体|平滑)',
+    r'(不提供|没有|不用|不要求|无需)[^。]{0,70}(检查兼容性|嵌入字体|删除背景|裁剪去背|相册|压缩图片|压缩媒体|'
+    r'演讲者视图|演示者视图|日程表|方案管理器|方案摘要|插入引文|插入书目|标记索引项|插入索引|输出为视频|'
+    r'变体|IFS|MAXIFS|页面布局|智能图形编辑器|裁剪音频|淡化)',
     r'确认没有依赖联网',
     r'不含[^。]{0,16}(个人信息|真实)',
 ]
@@ -92,10 +105,14 @@ def scan(q):
         for i, t in enumerate(q['steps'], 1):
             if re.search(pat, t, re.I) and not is_exempt(t):
                 hits.append(dict(rule=code, where='step', idx=i, text=t))
-        for field in ('req', 'score'):
-            v = q[field] or ''
+        for field in ('title', 'req', 'score', 'tip'):
+            v = q.get(field) or ''
             if re.search(pat, v, re.I) and not is_exempt(v):
                 hits.append(dict(rule=code, where=field, idx=0, text=v))
+        for field in ('tags', 'warns'):
+            for v in q.get(field) or []:
+                if re.search(pat, v, re.I) and not is_exempt(v):
+                    hits.append(dict(rule=code, where=field, idx=0, text=v))
     return hits
 
 

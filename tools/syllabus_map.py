@@ -28,9 +28,9 @@ ITEMS = [
     ('一、WPS 综合应用基础', '文件的新建、保存、加密、打印等基本操作',
      r'新建|保存|另存|加密|打印|打开密码|文档加密|只读'),
     ('一、WPS 综合应用基础', 'PDF 的阅读、批注、编辑、处理、保护、转换等操作',
-     r'PDF|版式文档|输出为\s*PDF|转换'),
+     r'输出为\s*PDF|PDF[^。]{0,24}(阅读|批注|高亮|保护|转换|页面)|文字批注'),
     ('一、WPS 综合应用基础', 'WPS 在线办公概念，文档上云、共享协作、创新应用',
-     r'在线办公|上云|云文档|共享|协作|协同|WPS\s*首页|创新应用|多人'),
+     r'在线办公|上云|云文档|共享协作|协同编辑|多人协作|WPS\s*首页|创新应用|共享列表'),
     ('二、WPS 处理文字文档', '文档创建、输入编辑、查找替换、打印等基础操作',
      r'新建|录入|输入|查找|替换|选定|复制|撤销|打印'),
     ('二、WPS 处理文字文档', '字体段落格式、样式主题、页面布局等排版操作',
@@ -109,6 +109,7 @@ def main():
         rows.append(dict(module=mod, item=item, pattern=pat,
                          ops=len(o), theory=len(th),
                          ops_sample=o[:3], theory_sample=th[:3],
+                         coverage='操作题直接承载' if o else ('理论题承载（概念）' if th else '缺漏'),
                          verdict='COVERED' if (o or th) else 'GAP'))
     gaps = [r for r in rows if r['verdict'] == 'GAP']
     from collections import Counter
@@ -127,6 +128,8 @@ def main():
         if not r['ops'] and r['theory']:
             print('  %-18s %-38s 理论 %3d 题' % (r['module'][:2], r['item'][:36], r['theory']))
     rep = dict(total=len(rows), covered=len(rows) - len(gaps),
+               ops_covered=sum(1 for r in rows if r['ops']),
+               theory_only=[r['item'] for r in rows if not r['ops'] and r['theory']],
                gaps=[r['item'] for r in gaps], rows=rows,
                scope_note=dict(
                    ops='操作题 80 分：离线 WPS Office 教育考试专用版，步骤不得依赖云端/AI/插件/宏',

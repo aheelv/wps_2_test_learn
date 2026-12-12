@@ -63,6 +63,9 @@ PARAM_RE = re.compile(
 
 def check_tokens(step):
     """抽取该步骤里可复核的具体参数，作为完成核对表的「应出现的结果」。"""
+    # 负向说明（考试环境不提供某功能）本身不是采分点，避免把被否定的功能名带入核对表
+    if re.search(r'不提供|没有|不用|不要求|无需|均不', step):
+        return '按同一步骤的等价操作核对；负向说明不作为独立采分点'
     toks = []
     for t in PARAM_RE.findall(step):
         t = t.strip()
