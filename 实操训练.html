@@ -7,6 +7,7 @@
 <meta name="description" content="国家计算机二级 WPS Office 操作题（80 分）实操训练体系：文字处理 3 次、电子表格 3 次、演示文稿 2 次，共 8 次课 32 小节 72 道实操题，按官方考试大纲逐条覆盖，每题附完整步骤、采分点与易错提醒。">
 <link rel="stylesheet" href="./assets/style.css">
 <link rel="stylesheet" href="./assets/practice.css">
+<link rel="stylesheet" href="./assets/practice-map.css">
 <style>
   .maplist{display:grid;gap:16px;margin-top:22px}
   @media(min-width:1000px){.maplist{grid-template-columns:1fr 1fr}}
@@ -71,6 +72,7 @@
   <div class="flex mt2">
     <a class="btn accent" href="./入门实操课.html">▶ 从第 1 次课开始</a>
     <a class="btn ghost" href="#matrix">查看 80 分覆盖矩阵</a>
+    <a class="btn ghost" href="#knowmap">知识点映射图</a>
     <a class="btn ghost" href="#map">跳到学习地图</a>
     <a class="btn ghost" href="#materials">下载练习素材</a>
   </div>
@@ -84,6 +86,39 @@
 </div></section>
 
 <main class="wrap">
+
+  <section class="section-sm" id="knowmap">
+    <h2>知识点—题目映射图谱</h2>
+    <p class="muted">2025 版大纲 <b>28 条考点</b> → 四大模块 → <b>8 次课 / 72 道题</b>。节点可拖动重新排版；点击任一节点会高亮关联路径并在下方列出对应题号，虚线动画表示映射方向。</p>
+    <div class="kmap-card">
+      <div class="kmap-toolbar">
+        <input id="kmapSearch" type="search" placeholder="搜索知识点、题号或题目，如 数据透视表 / 6-6" aria-label="搜索知识点与题目">
+        <div class="kmap-chips" role="group" aria-label="按模块筛选">
+          <button type="button" data-kmod="all" class="on">全部 28</button>
+          <button type="button" data-kmod="M1">综合应用 4</button>
+          <button type="button" data-kmod="M2">WPS 文字 9</button>
+          <button type="button" data-kmod="M3">WPS 表格 9</button>
+          <button type="button" data-kmod="M4">WPS 演示 6</button>
+        </div>
+        <button type="button" class="kmap-reset" id="kmapReset">↺ 重置布局</button>
+        <span class="kmap-count" id="kmapCount">显示 28 / 28 知识点 · 72 / 72 题</span>
+      </div>
+      <div class="kmap-stage">
+        <svg id="kmapSvg" viewBox="0 0 1200 560" role="img" aria-label="知识点到题目的映射关系图，节点可拖动">
+          <g id="kmapLinks"></g>
+          <g id="kmapNodes"></g>
+        </svg>
+        <div class="kmap-legend">
+          <span><i style="background:#2563eb"></i>综合应用</span>
+          <span><i style="background:#0891b2"></i>WPS 文字</span>
+          <span><i style="background:#059669"></i>WPS 表格</span>
+          <span><i style="background:#d97706"></i>WPS 演示</span>
+          <span>拖动节点 / 点击联动</span>
+        </div>
+      </div>
+      <div class="kmap-detail" id="kmapDetail" aria-live="polite"></div>
+    </div>
+  </section>
 
   <section class="section-sm">
     <div class="statband">
@@ -442,6 +477,8 @@
 <div class="disc">© 大连财经学院 · 计算机国家二级考试（WPS 类）课程组 ｜ 校内教学辅助资料，非官方考试网站 ｜ 考试政策以中国教育考试网公告为准</div>
 </div></footer>
 
+<script src="./assets/practice-map-data.js"></script>
+<script src="./assets/practice-map.js"></script>
 <script src="./assets/auth.js"></script>
 <script src="./assets/groups.js"></script>
 <script src="./assets/auth-ui.js"></script>

@@ -1,0 +1,44 @@
+/* 实操训练 · 知识点—题目映射图谱 */
+.kmap-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+           padding:18px 20px 20px;margin-top:18px}
+.kmap-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.kmap-toolbar input[type=search]{flex:1 1 300px;min-width:220px;font:inherit;font-size:13.5px;
+           padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.kmap-chips{display:flex;flex-wrap:wrap;gap:6px}
+.kmap-chips button{font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;padding:7px 11px;
+           border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
+.kmap-chips button.on,.kmap-chips button:hover{border-color:var(--accent);color:#fff;background:var(--accent)}
+.kmap-reset{font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;padding:7px 12px;border-radius:9px;
+           border:1px solid var(--line);background:var(--line-2);color:var(--ink-2)}
+.kmap-reset:hover{border-color:var(--accent);color:var(--accent);background:#fff8f6}
+.kmap-count{font-size:12.5px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.kmap-stage{position:relative;overflow-x:auto;border:1px solid var(--line);border-radius:12px;
+           background:linear-gradient(180deg,#fbfdff 0%,#f7f9fc 100%)}
+.kmap-stage svg{display:block;width:100%;min-width:1050px;height:auto;user-select:none;touch-action:none}
+.kmap-link{fill:none;stroke-linecap:round;stroke-dasharray:5 7;animation:kmap-flow 14s linear infinite;
+           transition:opacity .25s,stroke-width .25s}
+@keyframes kmap-flow{to{stroke-dashoffset:-240}}
+.kmap-node{cursor:grab;transition:opacity .25s}
+.kmap-node:active{cursor:grabbing}
+.kmap-node .box{stroke-width:1.5;filter:drop-shadow(0 2px 3px rgba(15,35,60,.12))}
+.kmap-node text{pointer-events:none;font-family:inherit;font-weight:800;fill:#fff}
+.kmap-node .sub{font-size:11px;fill:rgba(255,255,255,.82);font-weight:600}
+.kmap-node.hover .box{stroke-width:3}
+.kmap-node.dim,.kmap-link.dim{opacity:.10}
+.kmap-link.focus{opacity:.9;stroke-width:3.2}
+.kmap-legend{position:absolute;right:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:10px;
+             padding:6px 10px;background:rgba(255,255,255,.9);border:1px solid var(--line);
+             border-radius:99px;font-size:11.5px;color:var(--muted);pointer-events:none}
+.kmap-legend i{display:inline-block;width:9px;height:9px;border-radius:99px;margin-right:4px}
+.kmap-detail{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px;min-height:74px}
+.kmap-detail-empty{color:var(--muted);font-size:13px;line-height:1.7}
+.kmap-detail h4{margin:0 0 4px;font-size:15px}
+.kmap-detail .kmap-desc{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.kmap-qs{display:flex;flex-wrap:wrap;gap:6px}
+.kmap-qs a{font-size:11.5px;font-weight:700;text-decoration:none;color:var(--ink-2);
+           border:1px solid var(--line);border-radius:7px;padding:4px 8px;background:var(--line-2)}
+.kmap-qs a:hover{border-color:var(--accent);color:var(--accent);background:#fff8f6}
+.kmap-tag{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;
+           background:var(--line-2);color:var(--ink-2);border:1px solid var(--line);margin-right:6px}
+@media(max-width:760px){.kmap-count{margin-left:0}.kmap-card{padding:14px}}
+@media print{.kmap-toolbar,.kmap-legend{display:none!important}.kmap-card{box-shadow:none}}

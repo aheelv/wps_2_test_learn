@@ -1,5 +1,5 @@
 {
- "files": 236,
+ "files": 238,
  "defects": {},
  "summary": {},
  "allowed": {
@@ -129,7 +129,7 @@
    "实操训练.html": [
     {
      "rule": "CMD_PDF",
-     "line": 303,
+     "line": 338,
      "word": "输出为 PDF"
     }
    ],
